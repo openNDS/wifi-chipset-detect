@@ -1,5 +1,5 @@
 #!/bin/sh
-# Copyright (C) BlueWave Projects and Services 2025
+# Copyright (C) BlueWave Projects and Services 2026
 #
 #	This software is released under the GNU General Public License version 3 or any later version.
 #	This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation,
@@ -598,8 +598,8 @@ wifi_chipset_detect() {
 			write_debug "marvell_mwlwifi_mwifiex_sdio_chipset"
 		fi
 
-		# Qualcomm Atheros – ath9k + ath10k + ath11k
-		if [ -z "$chipset" ] && echo "$driver" | grep -q -E 'ath9k|ath10k|ath11k'; then
+		# Qualcomm Atheros – ath9k + ath10k + ath11k + ath12k (Wi-Fi 7)
+		if [ -z "$chipset" ] && echo "$driver" | grep -q -E 'ath9k|ath10k|ath11k|ath12k'; then
 			compat=$(grep -h '^OF_COMPATIBLE_' "$dir"/hwmon/hwmon*/uevent "$dir"/hwmon*/uevent 2>/dev/null | head -n1 | cut -d= -f2)
 
 			if [ -z "$compat" ]; then
@@ -613,7 +613,6 @@ wifi_chipset_detect() {
 			qualcomm_atheros_ath9k_ath10k_ath11k_modalias="$modalias"
 			write_debug "qualcomm_atheros_ath9k_ath10k_ath11k_modalias"
 
-
 			case "$driver" in
 				ath9k)
 					case "$compat" in
@@ -621,17 +620,15 @@ wifi_chipset_detect() {
 						*)                    chipset="" ;;
 					esac
 					
-
 					if [ -z "$chipset" ]; then
 						case "$modalias" in
 							*"953"*) chipset="Qualcomm Atheros QCA9531/QCA9533 (integrated 2.4 GHz)" ;;
-							*"956"*)  chipset="Qualcomm Atheros QCA9561/QCA9563 (integrated 2.4 GHz))" ;;
+							*"956"*) chipset="Qualcomm Atheros QCA9561/QCA9563 (integrated 2.4 GHz)" ;;
 							*"9556"*) chipset="Qualcomm Atheros QCA9556 (integrated 2.4 GHz)" ;;
 							*"9557"*) chipset="Qualcomm Atheros QCA9557 (integrated 2.4 GHz)" ;;
 							*"9558"*) chipset="Qualcomm Atheros QCA9558 (integrated 2.4 GHz)" ;;
 							*)        chipset="" ;;
 						esac
-
 					fi
 
 					if [ -z "$chipset" ]; then
@@ -651,10 +648,13 @@ wifi_chipset_detect() {
 						*)                chipset="Qualcomm QCN9074/QCN5024" ;;
 					esac
 					;;
+				ath12k_pci|ath12k)
+					chipset="Qualcomm FastConnect 7800 (WCN785x Wi-Fi 7)"
+					;;
 			esac
 
-			qualcomm_atheros_ath9k_ath10k_ath11k_chipset="$chipset"
-			write_debug "qualcomm_atheros_ath9k_ath10k_ath11k_chipset"
+			qualcomm_atheros_ath9k_ath10k_ath11k_ath12k_chipset="$chipset"
+			write_debug "qualcomm_atheros_ath9k_ath10k_ath11k_ath12k_chipset [ $chipset ]"
 		fi
 
 		[ -z "$chipset" ] && chipset="unknown"
