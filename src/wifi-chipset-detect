@@ -619,7 +619,7 @@ wifi_chipset_detect() {
 						*"qca,qca9530-wmac"*) chipset="Qualcomm Atheros AR953x series (2.4 GHz, Wi-Fi 4)" ;;
 						*)                    chipset="" ;;
 					esac
-					
+
 					if [ -z "$chipset" ]; then
 						case "$modalias" in
 							*"953"*) chipset="Qualcomm Atheros QCA9531/QCA9533 (integrated 2.4 GHz)" ;;
