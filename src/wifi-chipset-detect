@@ -11,8 +11,8 @@
 #	To obtain a copy of the GNU General Public License, see <https://www.gnu.org/licenses/>.
 #
 
-last_version="0.1.0~be7a"
-version="1.0.0~be7a"
+last_version="1.0.0~be7a"
+version="1.0.0"
 
 outputfile="/tmp/wifidetect"
 
