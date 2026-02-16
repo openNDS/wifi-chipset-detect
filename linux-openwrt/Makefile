@@ -2,7 +2,7 @@
 #
 # This is free software, licensed under the GNU General Public License v2.
 # See /LICENSE for more information.
-# Copyright (C) 2025 BlueWave Projects and Services  <licence@blue-wave.net>
+# Copyright (C) 2025-2026 BlueWave Projects and Services  <licence@blue-wave.net>
 #
 
 include $(TOPDIR)/rules.mk
@@ -32,7 +32,8 @@ define Package/wifi-chipset-detect
 endef
 
 define Package/wifi-chipset-detect/description
-  WiFi chipset + driver detection script – works with radios enabled or disabled.
+  Detects WiFi chipset + driver capabilities where Captive Portal and Mesh Backhaul networks are being built.
+  However it is also a generally useful detection tool. 
   It provides a stand alone script to detect details of the physical wireless hardware without requiring the radios to be enabled.
   There are no dependencies over and above the basic OpenWrt flash image.
   It is based on functionality originally built into the apmond daemon and incorporated into the OpenNDS and Mesh11sd packages.
